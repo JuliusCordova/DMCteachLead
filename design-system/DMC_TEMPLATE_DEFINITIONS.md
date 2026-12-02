@@ -1,0 +1,21 @@
+# Definiciones de plantilla DMC
+Fuente: dmc-sesiones-capacitacion.zip, SKILL.md aportado por el docente. La plantilla original es assets/plantilla_general_presentaciones.pptx.
+## Identidad visual
+16:9, 13.333 × 7.5 in. Tipografías originales Geometria/Panton/Akhand-Black; fallback Arial y Courier New para código. Logo integrado en fondos: nunca recrearlo con texto.
+Assets originales: bg_cover.jpg (portada), bg_gradient.jpg (dividers, Presentación y Gracias), bg_content.jpg (contenido), dmc_logo_color.png (639×99), plantilla_general_presentaciones.pptx. Fondos originales en ppt/media/image1-4.jpg.
+## Paleta (hex)
+Primario 0165FE; cian 00EDFF; navy títulos 0B235A; panel oscuro 0B2A5E; blanco FFFFFF; código E9F2FF; degradado 00B8E6→052C65 (solo imagen); cuerpo 5F6B7A; pie 8A94A3; secundario DCEBFF; borde D9E1EE; énfasis E8F1FF/borde B9D3FF. Verde 1F8A5F; ámbar B7791F/FDF3E0; rojo C74634/FBEAE8; morado 6B4FA0. GCP azul DMC, AWS ámbar, Azure 0078D4, OCI rojo.
+## Geometría (pulgadas)
+Reservar logo x10.55–12.7 y0.45–0.8; puntos x0.45–1.25 y6.5–7.3. Portada contenido x0.9–9.3; símbolo x>9.7.
+Contenido: fondo bg_content.jpg; kicker x0.5 y0.28, 10pt bold mayúsculas azul, espaciado 1; título x0.5 y0.66 w9.9, 26pt bold navy; subtítulo x0.5 y1.2, 13pt gris narrativo. Cuerpo y1.7–6.35. Barra inferior x1.45 y6.55 w11.38 h0.5 navy 0B2A5E, etiqueta cian bold y frase blanca 11.5pt. Pie x1.45 y7.12, 8pt, DMC Institute · Sesión NN — Título, número dos dígitos a la derecha. Notas por lámina: duración, pregunta y énfasis.
+## Layouts
+Portada: bg_cover, kicker 12pt cian, sesión 20pt DCEBFF, título 38pt blanco dos líneas, bajada 14.5pt, docente 14pt bold, caja IDEA FUERZA semitransparente borde cian.
+Gracias: bg_gradient, centrado 36pt cian bold. Divider: bg_gradient, píldora CAPÍTULO N cian, título 30pt blanco, bajada 15pt DCEBFF, línea minutos y resultado cian.
+Agenda: mosaicos numerados con minutos y resultado, 2 filas de 5 si corresponde, tres tarjetas de enfoque. Puente: tres tarjetas (dominan/empieza/hacia dónde) y pregunta guía 20pt. Tarjetas numeradas 3–6, títulos 11.5–12.5pt, cuerpo 9.5–10.5pt. Tarjeta blanca borde 1pt D9E1EE radio ~0.08in. Antes/después rojo y menta con código oscuro. Flujos cajas y flechas 0165FE, límites de confianza rojos punteados. Timeline horizontal numerado con horas y tarjetas. Taller fases, código y evidencia, barra Entregable. Tabla encabezado 14213D blanco, bordes D9E1EE. ATLAS prompt izquierdo, cinco tarjetas A-T-L-A-S derecha, Generate → Critique → Refine. Entregables y DoD: árbol y checklist menta.
+## Storytelling obligatorio del skill
+Conflicto ficticio al inicio después de agenda y puente; timeline y pregunta. Capítulos conectados al conflicto, objetivos ligados a resolución, talleres con evidencia, rebobinar timeline en verde con controles, mensaje final y antes/próxima sesión. Seguridad solo laboratorio controlado y mitigación.
+Estructura típica 25–28 láminas: portada, agenda, puente, conflicto, objetivos, capítulos con 2–4 láminas, síntesis, talleres, ATLAS, entregables/DoD, rebobinar, cierre. Incluir minutos y nombres exactos de entregables.
+## Construcción y QA del skill
+PptxGenJS, helpers base/box/circle/arrow/keybar/code/numCard/divider, margin 0, isTextBox true, hex sin #. Revisar hechos y comandos. Nombre DMC_Sesion_NN_<Tema_Corto>.pptx. Validar con scripts/office/validate.py, convertir a PDF con scripts/office/soffice.py, pdftoppm -jpeg -r 70, revisar todas las láminas en grillas de seis; corregir solapes, desbordes, logo, puntos y dividers; regenerar y revisar.
+## Adaptación explícita a Tech Lead
+El skill original remite al repo dmc_taller_arquitectura_bd_apps_con_ia y sus planes y casos. Para este diploma usar los planes de DMCteachLead (architectural-decisions/SYLLABUS.md, SESIONES.md, session-01/DESIGN.md y PREMISES_AND_TEACHING_GUIDE.md), caso Commerce360, y leer siguiente sesión antes de construir. No inventar plan. Las 40 slides del storyboard son propuesta previa, frente a 25–28 típicas del skill; resolver al construir sin omitir contenidos ni notas. Los assets binarios y el SKILL.md original no están incluidos en este documento; deben incorporarse por separado para reproducir la identidad exacta.
